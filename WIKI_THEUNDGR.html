@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Underground Wiki</title>
+  <style>
+    /* =========================================================
+       EASY EDIT SECTION - CHANGE COLORS & BACKGROUNDS HERE!
+       ========================================================= */
+    :root {
+      /* Background Image URL (Replace with your own screenshot/art link) */
+      --bg-image: url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1920&auto=format&fit=crop');
+      
+      /* Blur strength for the background */
+      --bg-blur-amount: 10px;
+      
+      /* Accent colors (Amber / Orange theme for mines & lanterns) */
+      --accent-color: #f59e0b;
+      --accent-hover: #d97706;
+      
+      /* Main Dark Theme Colors */
+      --card-bg: rgba(24, 27, 34, 0.85); /* Glass-like semi-transparent background */
+      --card-border: #282e3a;
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
+    }
+
+    /* =========================================================
+       CORE STYLES
+       ========================================================= */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      background-color: #0b0c0e;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Fixed Blurred Background Image */
+    body::before {
+      content: "";
+      position: fixed;
+      top: -20px;
+      left: -20px;
+      right: -20px;
+      bottom: -20px;
+      background-image: var(--bg-image);
+      background-size: cover;
+      background-position: center;
+      filter: blur(var(--bg-blur-amount)) brightness(0.35); /* Blurs and darkens background image */
+      z-index: -1;
+    }
+
+    a {
+      color: var(--accent-color);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    /* Top Banner */
+    .announcement-bar {
+      background-color: rgba(20, 23, 30, 0.9);
+      border-bottom: 1px solid var(--card-border);
+      backdrop-filter: blur(8px);
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 0.9em;
+      font-weight: 600;
+    }
+
+    /* Page Layout Container */
+    .wiki-container {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 30px;
+    }
+
+    /* Main Article Content */
+    .wiki-main {
+      flex: 1;
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 28px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .wiki-main h1 {
+      font-size: 2.2em;
+      border-bottom: 2px solid var(--card-border);
+      padding-bottom: 10px;
+      margin-top: 0;
+      letter-spacing: 1px;
+    }
+
+    .wiki-main h2 {
+      font-size: 1.4em;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 6px;
+      margin-top: 28px;
+      color: #ffffff;
+    }
+
+    blockquote {
+      margin: 20px 0;
+      padding: 14px 20px;
+      background-color: rgba(0, 0, 0, 0.3);
+      border-left: 4px solid var(--accent-color);
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+      color: #cbd5e1;
+    }
+
+    /* Sidebar / Right Infobox Card */
+    .wiki-sidebar {
+      width: 310px;
+      flex-shrink: 0;
+    }
+
+    .infobox {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .infobox-header {
+      background-color: rgba(30, 35, 45, 0.9);
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .infobox-header h3 {
+      margin: 0;
+      font-size: 1.2em;
+      letter-spacing: 1px;
+    }
+
+    .infobox-image img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .infobox-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9em;
+    }
+
+    .infobox-table th, 
+    .infobox-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      text-align: left;
+    }
+
+    .infobox-table th {
+      color: var(--text-muted);
+      font-weight: 600;
+      width: 40%;
+    }
+
+    /* Mobile Compatibility */
+    @media (max-width: 768px) {
+      .wiki-container {
+        flex-direction: column-reverse;
+      }
+      .wiki-sidebar {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="announcement-bar">
+    <p></p>
+  </header>
+
+  <div class="wiki-container">
+    
+    <main class="wiki-main">
+      <h1>THE UNDERGROUND</h1>
+      <p class="lead">
+        <strong>THE UNDERGROUND</strong> is a fan-made multiplayer [[Roblox]] horror game inspired by 
+        <a href="#">DOORS</a>. The game challenges players to navigate through a sprawling subterranean complex that blends industrial facility sectors with forgotten, cavernous mineshafts.
+      </p>
+
+      <section id="overview">
+        <h2>Overview</h2>
+        <p>
+          The game splits into two distinct operational zones as players descend deeper into the earth:
+        </p>
+        <ul>
+          <li><strong>Part 1: The Sub-Facility</strong> – Modernized industrial rooms built with heavy concrete, metal doors, electrical grids, and decaying containment chambers.</li>
+          <li><strong>Part 2: The Cavern Mines</strong> – Deep underground excavation shafts featuring rickety wooden support beams, flooded rail tracks, gas-filled caves, and narrow tunnels.</li>
+        </ul>
+        <p>
+          Players must survive hostiles, manage light sources, and solve complex power puzzles to progress down to the lowest level.
+        </p>
+      </section>
+
+      <section id="game-description">
+        <h2>Game Description</h2>
+        <blockquote>
+          "Deep beneath the surface lies a forgotten facility built into the hollows of an ancient mine shaft. Keep your lantern lit, watch out for gas leaks, and remember: down here, something is listening."
+        </blockquote>
+      </section>
+
+      <section id="floors">
+        <h2>Sectors & Floors</h2>
+        <ul>
+          <li><strong><a href="#">Floor 1: Sector A (Facility)</a></strong> – Rooms 1 through 50. Industrial corridors, breaker panels, and lockable lockers.</li>
+          <li><strong><a href="#">Floor 2: Sector B (Mineshaft)</a></strong> – Rooms 51 through 100. Unstable caverns, mine carts, gas hazards, and pitch-black tunnels.</li>
+        </ul>
+      </section>
+    </main>
+
+    <aside class="wiki-sidebar">
+      <div class="infobox">
+        <div class="infobox-header">
+          <h3>THE UNDERGROUND</h3>
+        </div>
+        
+        <div class="infobox-image">
+          <img src="https://via.placeholder.com/310x180/181b22/f59e0b?text=THE+UNDERGROUND" alt="Logo">
+        </div>
+        
+        <table class="infobox-table">
+          <tr>
+            <th>Developer</th>
+            <td>NEX INC</td>
+          </tr>
+          <tr>
+            <th>Genre</th>
+            <td>Horror / Survival</td>
+          </tr>
+          <tr>
+            <th>Status</th>
+            <td>In Development</td>
+          </tr>
+          <tr>
+            <th>Inspired By</th>
+            <td>DOORS, The Foundation</td>
+          </tr>
+        </table>
+      </div>
+    </aside>
+
+     
+
+  </div>
+
+    <footer class="announcement-bar">
+        <p></p>
+    </footer>
+
+</body>
+</html>
